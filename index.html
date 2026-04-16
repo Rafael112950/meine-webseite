@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rheinbrück Support</title>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #0f172a;
+      color: white;
+    }
+    header {
+      padding: 60px 20px;
+      text-align: center;
+      background: linear-gradient(135deg, #1e293b, #2563eb);
+    }
+    header h1 {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+    nav {
+      background: #020617;
+      padding: 15px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+    }
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      padding: 40px 20px;
+    }
+    section {
+      margin-bottom: 80px;
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 0.8s ease;
+    }
+    section.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .card {
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 12px;
+      margin-top: 20px;
+    }
+    .button {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 20px;
+      background: #2563eb;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #020617;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Rheinbrück Support</h1>
+  <p>Dein Ansprechpartner für Hilfe, Support & Lösungen</p>
+  <a href="#kontakt" class="button">Support anfragen</a>
+</header>
+
+<nav>
+  <a href="#start">Start</a>
+  <a href="#services">Services</a>
+  <a href="#faq">FAQ</a>
+  <a href="#kontakt">Kontakt</a>
+</nav>
+
+<div class="container">
+
+  <section id="start">
+    <h2>Willkommen</h2>
+    <p>Wir helfen dir schnell und zuverlässig bei deinen Problemen.</p>
+  </section>
+
+  <section id="services">
+    <h2>Unsere Services</h2>
+    <div class="card">Technischer Support</div>
+    <div class="card">Account Hilfe</div>
+    <div class="card">Allgemeine Fragen</div>
+  </section>
+
+  <section id="faq">
+    <h2>FAQ</h2>
+    <div class="card">Wie lange dauert eine Antwort? → Meist unter 24h</div>
+    <div class="card">Ist der Support kostenlos? → Ja</div>
+  </section>
+
+  <section id="kontakt">
+    <h2>Kontakt</h2>
+    <p>Email: support@rheinbrueck.de</p>
+  </section>
+
+</div>
+
+<footer>
+  <p>© 2026 Rheinbrück Support</p>
+</footer>
+
+<script>
+  const sections = document.querySelectorAll("section");
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+      }
+    });
+  }, { threshold: 0.2 });
+  sections.forEach(section => observer.observe(section));
+</script>
+
+</body>
+</html>
